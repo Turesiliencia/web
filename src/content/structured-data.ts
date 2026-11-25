@@ -27,7 +27,7 @@ export function homeStructuredData(locale: Locale) {
       {
         "@type": "NGO",
         "@id": organizationId,
-        name: t.eyebrow,
+        name: t.organizationName,
         alternateName: site.name,
         url: at("/"),
         logo: at("/apple-icon.png"),

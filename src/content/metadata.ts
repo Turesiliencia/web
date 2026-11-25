@@ -16,12 +16,13 @@ export const baseMetadata: Metadata = {
   metadataBase: new URL(site.url),
 };
 
-// public/social-card-es.jpg and -en.jpg: the hero in each language, the lotus
-// medallion over the eyebrow, the headline and the subtitle.
+// public/social-card-es-2.jpg and -en-2.jpg: the hero in each language, the
+// lotus medallion over the eyebrow, the headline and the subtitle. A new file
+// name each time the card changes, since apps cache link previews.
 function socialCard(locale: Locale) {
   const t = home[locale];
   return {
-    url: `/social-card-${locale}.jpg`,
+    url: `/social-card-${locale}-2.jpg`,
     width: 1200,
     height: 630,
     alt: `${t.eyebrow}: ${t.headline[0]}, ${t.headline[1].toLowerCase()}`,

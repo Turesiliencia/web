@@ -20,11 +20,13 @@ export type HomeContent = {
   // The theme button's label: it is a toggle, pressed in the dark theme.
   themeToggle: string;
   sections: Record<SectionKey, Section>;
+  // The association's name, for the structured data (the eyebrow adds to it).
+  organizationName: string;
   eyebrow: string;
   headline: [string, string];
   subtitle: string;
   lede: string;
-  cta: { about: string; book: string };
+  cta: { about: string; collaborate: string };
   // Under the hero's buttons: what kind of organisation this is.
   facts: string[];
   concept: { label: string; quote: string; body: string; attribution: string };
@@ -36,6 +38,14 @@ export type HomeContent = {
     fields: { label: string; intro: string; items: { name: string; text: string }[] };
   };
   areas: { label: string; title: string; intro: string; items: Area[] };
+  // How its paid activity sustains its social work: who commissions, who takes
+  // part, who benefits, who funds.
+  model: {
+    label: string;
+    title: string;
+    body: string[];
+    roles: { name: string; text: string }[];
+  };
   // Who the association works with, and what it offers each.
   network: {
     label: string;
@@ -98,12 +108,13 @@ export const home: Record<Locale, HomeContent> = {
       book: { id: "editorial", nav: "Editorial" },
       contact: { id: "contacto", nav: "Contacto" },
     },
-    eyebrow: "Asociación TuResiliencia",
+    organizationName: "Asociación TuResiliencia",
+    eyebrow: "Asociación TuResiliencia · Innovación social",
     headline: ["Reconstruir vidas", "Transformar realidades"],
     subtitle:
-      "Conocimiento, dignidad e innovación al servicio de la Reconstrucción Humana",
-    lede: "Somos una asociación dedicada a comprender y acompañar cómo las personas rehacen su identidad, sus vínculos y su proyecto de vida después de las experiencias que lo cambian todo.",
-    cta: { about: "Conocer la asociación", book: "Descubrir el libro" },
+      "Reconstrucción Humana para transformar las transiciones en dignidad, conocimiento y participación",
+    lede: "Impulsamos la Reconstrucción Humana ante los procesos de cambio y transición. Conectamos dignidad, identidad, vínculos, conocimiento y propósito a través de nuestros ámbitos de actuación y del trabajo compartido con personas y organizaciones.",
+    cta: { about: "Conocer la asociación", collaborate: "Colaborar con la asociación" },
     facts: ["Sin ánimo de lucro", "Ámbito estatal", "Vocación internacional"],
     concept: {
       label: "Reconstrucción Humana",
@@ -115,8 +126,9 @@ export const home: Record<Locale, HomeContent> = {
       label: "La asociación",
       title: "Conocimiento al servicio de las personas",
       body: [
-        "TuResiliencia es una asociación sin ánimo de lucro, de ámbito estatal y con vocación internacional.",
-        "Promovemos la Reconstrucción Humana, el conocimiento, la inclusión y la innovación a través de la formación, la investigación, la cooperación y las alianzas entre personas, empresas, instituciones y comunidades.",
+        "TuResiliencia es una asociación sin ánimo de lucro, de ámbito estatal y con vocación internacional. Trabajamos desde una mirada humana, intelectual y social, y promovemos la formación, el conocimiento, la colaboración y la innovación vinculados a nuestros fines.",
+        "Nuestra propuesta de Reconstrucción Humana parte de una pregunta: ¿qué necesita una persona o una comunidad para volver a construir su identidad, sus vínculos, su participación y su propósito después de un cambio profundo?",
+        "Cada uno de nuestros ámbitos de actuación aborda una dimensión distinta de esa pregunta, con un mismo objetivo: poner el conocimiento y la colaboración al servicio de la dignidad y el desarrollo humano.",
       ],
       pillars: [
         {
@@ -197,6 +209,32 @@ export const home: Record<Locale, HomeContent> = {
             by: "de",
             author: "Deissy Olarte",
           },
+        },
+      ],
+    },
+    model: {
+      label: "Cómo trabajamos",
+      title: "Formación y conocimiento al servicio de la sociedad",
+      body: [
+        "Generamos formación y conocimiento profesional para fortalecer a las organizaciones y ampliar las oportunidades de las personas y comunidades con las que trabajan. Estas actividades, vinculadas a nuestros ámbitos de actuación, nos permiten ofrecer un trabajo profesional y sostener nuestra labor social.",
+        "Trabajamos con ONG, universidades, administraciones, empresas y profesionales en ámbitos relacionados con la Reconstrucción Humana, los derechos humanos, las mujeres, el desarrollo rural y la cooperación. Una organización puede encargar una actividad para sus equipos o sus comunidades; los profesionales pueden participar en formaciones especializadas; y cuando hay financiación o patrocinio, una entidad puede abrir el acceso a personas o grupos que no podrían asumir el coste.",
+      ],
+      roles: [
+        {
+          name: "Quien encarga",
+          text: "Obtiene formación o conocimiento adaptados a una necesidad concreta.",
+        },
+        {
+          name: "Quien participa",
+          text: "Recibe herramientas para fortalecer su labor profesional.",
+        },
+        {
+          name: "Quien se beneficia",
+          text: "Las personas y comunidades vinculadas a cada proyecto reciben una atención, una formación o una colaboración mejor preparadas.",
+        },
+        {
+          name: "Quien financia",
+          text: "Entidades financiadoras y mecenas hacen posible que una actividad llegue a una comunidad o a un público determinado.",
         },
       ],
     },
@@ -283,12 +321,13 @@ export const home: Record<Locale, HomeContent> = {
       book: { id: "publishing", nav: "Publishing" },
       contact: { id: "contact", nav: "Contact" },
     },
-    eyebrow: "TuResiliencia Association",
+    organizationName: "TuResiliencia Association",
+    eyebrow: "TuResiliencia Association · Social innovation",
     headline: ["Rebuilding lives", "Transforming realities"],
     subtitle:
-      "Knowledge, dignity and innovation in the service of Human Reconstruction",
-    lede: "We are an association devoted to understanding and supporting how people rebuild their identity, their bonds and their life project after the experiences that change everything.",
-    cta: { about: "About the association", book: "Discover the book" },
+      "Human Reconstruction to turn life’s transitions into dignity, knowledge and participation",
+    lede: "We promote Human Reconstruction through times of change and transition. We bring together dignity, identity, bonds, knowledge and purpose through our fields of action and through work shared with people and organisations.",
+    cta: { about: "About the association", collaborate: "Work with the association" },
     facts: ["Non-profit", "Nationwide in Spain", "International outlook"],
     concept: {
       label: "Human Reconstruction",
@@ -300,8 +339,9 @@ export const home: Record<Locale, HomeContent> = {
       label: "About",
       title: "Knowledge in the service of people",
       body: [
-        "TuResiliencia is a non-profit association based in Spain, working nationwide with an international outlook.",
-        "We promote Human Reconstruction, knowledge, inclusion and innovation through training, research, cooperation and partnerships between people, companies, institutions and communities.",
+        "TuResiliencia is a non-profit association based in Spain, working nationwide with an international outlook. We work from a human, intellectual and social perspective, and promote training, knowledge, collaboration and innovation in line with our aims.",
+        "Our approach to Human Reconstruction starts from a question: what does a person or a community need to rebuild their identity, their bonds, their participation and their purpose after a profound change?",
+        "Each of our fields of action takes up a different side of that question, with one aim: to put knowledge and collaboration in the service of dignity and human development.",
       ],
       pillars: [
         {
@@ -382,6 +422,32 @@ export const home: Record<Locale, HomeContent> = {
             by: "by",
             author: "Deissy Olarte",
           },
+        },
+      ],
+    },
+    model: {
+      label: "How we work",
+      title: "Training and knowledge in the service of society",
+      body: [
+        "We create professional training and knowledge to strengthen organisations and widen the opportunities of the people and communities they work with. These activities, linked to our fields of action, allow us to offer professional work and sustain our social mission.",
+        "We work with NGOs, universities, public bodies, companies and professionals in fields related to Human Reconstruction, human rights, women, rural development and cooperation. An organisation can commission an activity for its teams or its communities; professionals can join specialised training; and where there is funding or sponsorship, an organisation can open access to people or groups who could not otherwise afford it.",
+      ],
+      roles: [
+        {
+          name: "Who commissions",
+          text: "Receives training or knowledge adapted to a specific need.",
+        },
+        {
+          name: "Who takes part",
+          text: "Gains tools to strengthen their professional work.",
+        },
+        {
+          name: "Who benefits",
+          text: "The people and communities linked to each project receive better-prepared support, training or collaboration.",
+        },
+        {
+          name: "Who funds",
+          text: "Funders and patrons make it possible for an activity to reach a particular community or audience.",
         },
       ],
     },

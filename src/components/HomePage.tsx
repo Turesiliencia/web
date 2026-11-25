@@ -61,8 +61,8 @@ export function HomePage({ locale }: { locale: Locale }) {
               </a>
             </li>
             <li>
-              <a className={styles.secondary} href={sectionHref(locale, "book")}>
-                {t.cta.book}
+              <a className={styles.secondary} href={sectionHref(locale, "contact")}>
+                {t.cta.collaborate}
               </a>
             </li>
           </ul>
@@ -171,6 +171,28 @@ export function HomePage({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className={styles.model} aria-labelledby="model-title">
+          <div className={styles.sectionHead}>
+            <p className={`${styles.label} ${styles.numbered}`}>{t.model.label}</p>
+            <h2 id="model-title" className={styles.title}>
+              {t.model.title}
+            </h2>
+            {t.model.body.map((paragraph) => (
+              <p key={paragraph} className={styles.body}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
+          <dl className={`${styles.pillars} ${styles.roles}`}>
+            {t.model.roles.map((role) => (
+              <div key={role.name}>
+                <dt>{role.name}</dt>
+                <dd>{role.text}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <section className={styles.network} aria-labelledby="network-title">

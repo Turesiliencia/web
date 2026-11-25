@@ -503,6 +503,31 @@
 
 /* Working with others: who the association works with */
 
+/* How we work: the text centred, then who commissions, takes part, benefits
+   and funds, four columns under gold rules like the pillars. */
+
+.model {
+  padding: clamp(4rem, 10vh, 6.5rem) var(--gutter);
+  border-top: 1px solid var(--rule);
+}
+
+.roles {
+  max-width: 76rem;
+  margin: clamp(2.5rem, 6vh, 3.75rem) auto 0;
+}
+
+@media (min-width: 48rem) {
+  .roles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 68rem) {
+  .roles {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 .network {
   padding: clamp(4rem, 10vh, 6.5rem) var(--gutter);
   border-top: 1px solid var(--rule);
