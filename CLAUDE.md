@@ -40,12 +40,12 @@ Stop the server by its PID afterwards (`ss -ltnp | grep 3457`). A leftover serve
 
 ## Stack and configuration
 
-Next.js 16.4 App Router, React 19.3, TypeScript strict, source under `src/` with the `@/*` → `./src/*` alias.
+Next.js 16.5 App Router, React 19.3, TypeScript strict, source under `src/` with the `@/*` → `./src/*` alias.
 
 Three flags in `next.config.ts` shape how code must be written:
 
-- `cacheComponents: true` — routes are prerendered into a static shell by default. Request-time data (`cookies()`, `headers()`, `params`, `searchParams`, uncached fetches) has to sit behind `<Suspense>` or be cached with `'use cache'`. See `node_modules/next/dist/docs/01-app/02-guides/migrating-to-cache-components.md`.
-- `partialPrefetching: true` — `<Link>` prefetches only the route's App Shell; URL-dependent content must be behind Suspense, and a link opts into more with `prefetch={true}`. See `02-guides/adopting-partial-prefetching.md`.
+- `cacheComponents: true` — routes are prerendered into a static shell by default. Request-time data (`cookies()`, `headers()`, `params`, `searchParams`, uncached fetches) has to sit behind `<Suspense>` or be cached with `'use cache'`. See `node_modules/next/dist/docs/app/guides/migrating-to-cache-components.md`.
+- `partialPrefetching: true` — `<Link>` prefetches only the route's App Shell; URL-dependent content must be behind Suspense, and a link opts into more with `prefetch={true}`. See `app/guides/adopting-partial-prefetching.md`.
 - `reactCompiler: true` — components are auto-memoized by `babel-plugin-react-compiler`; don't add `useMemo`/`useCallback`/`React.memo` by hand.
 
 Route prop types (`LayoutProps<'/'>`, `PageProps<...>`) are global helpers generated into `.next/types` by `next dev`, `next build` or `next typegen` — they are not imported, and `tsc` fails on them until one of those has run.
