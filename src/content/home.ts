@@ -34,6 +34,9 @@ export type HomeContent = {
     label: string;
     title: string;
     body: string[];
+    // How the association and the founder's site relate; the host follows,
+    // linked to her site.
+    founderSite: string;
     pillars: { name: string; text: string }[];
     fields: { label: string; intro: string; items: { name: string; text: string }[] };
   };
@@ -56,6 +59,10 @@ export type HomeContent = {
   };
   book: {
     label: string;
+    // The section's heading: the book as one expression of the association's
+    // work, not all of it.
+    title: string;
+    intro: string;
     by: string;
     // Front and back cover, one at a time, with a dot for each.
     gallery: {
@@ -69,6 +76,15 @@ export type HomeContent = {
     buy: string;
     // The line under the button that points to book.otherStoreUrl.
     otherStore?: { question: string; link: string };
+  };
+  // Questions people ask about the association, answered from what the page
+  // already says. Also given to search engines as FAQPage structured data.
+  // An answer's mention of site.email or site.founder.host becomes a link.
+  faq: {
+    id: string;
+    label: string;
+    title: string;
+    items: { question: string; answer: string }[];
   };
   contact: {
     label: string;
@@ -95,7 +111,7 @@ export const home: Record<Locale, HomeContent> = {
   es: {
     meta: {
       // Search results cut a description at about 155 characters.
-      title: "Asociación TuResiliencia · Reconstrucción Humana",
+      title: "Asociación TuResiliencia · Reconstrucción Humana e innovación social",
       description:
         "Asociación sin ánimo de lucro dedicada a la Reconstrucción Humana: formación, investigación, publicaciones y cooperación. Fundada por Deissy Olarte.",
     },
@@ -130,6 +146,8 @@ export const home: Record<Locale, HomeContent> = {
         "Nuestra propuesta de Reconstrucción Humana parte de una pregunta: ¿qué necesita una persona o una comunidad para volver a construir su identidad, sus vínculos, su participación y su propósito después de un cambio profundo?",
         "Cada uno de nuestros ámbitos de actuación aborda una dimensión distinta de esa pregunta, con un mismo objetivo: poner el conocimiento y la colaboración al servicio de la dignidad y el desarrollo humano.",
       ],
+      founderSite:
+        "La asociación nace de la trayectoria de su fundadora, Deissy Olarte, y comparte nombre y origen con su web personal, pero son espacios distintos: aquí presentamos la actividad de la asociación; su trayectoria y su trabajo personal están en",
       pillars: [
         {
           name: "Conocimiento",
@@ -265,6 +283,9 @@ export const home: Record<Locale, HomeContent> = {
     },
     book: {
       label: "Novedad editorial",
+      title: "Del conocimiento a la acción",
+      intro:
+        "La Reconstrucción Humana es el eje de nuestro trabajo. Sobrevivir no es reconstruirse, de nuestra fundadora, es una de sus expresiones y un punto de partida para abrir conversación, formación y transferencia de conocimiento; nuestros demás ámbitos de actuación la llevan a los derechos humanos, el legado entre generaciones, el desarrollo rural, la innovación y la cooperación.",
       by: "de",
       gallery: {
         label: "Imágenes del libro",
@@ -285,6 +306,48 @@ export const home: Record<Locale, HomeContent> = {
       ],
       buy: "Comprar en Amazon",
       otherStore: { question: "¿Estás en Latinoamérica?", link: "Cómpralo en Amazon.com" },
+    },
+    faq: {
+      id: "preguntas",
+      label: "Preguntas frecuentes",
+      title: "Antes de escribirnos",
+      items: [
+        {
+          question: "¿Qué es la Asociación TuResiliencia?",
+          answer:
+            "Una asociación sin ánimo de lucro, de ámbito estatal y con vocación internacional, fundada por Deissy Olarte. Impulsamos la Reconstrucción Humana a través de la formación, la investigación, las publicaciones y la cooperación con universidades, empresas, administraciones y entidades sociales.",
+        },
+        {
+          question: "¿Qué es la Reconstrucción Humana?",
+          answer:
+            "Es la propuesta que da unidad a nuestro trabajo. Después de una migración, una pérdida, una ruptura o un cambio profundo en el trabajo o en una comunidad, no siempre basta con recuperar la situación anterior: a veces hay que comprender lo vivido, redefinir la identidad, reconstruir los vínculos y abrir un nuevo horizonte de participación y propósito. No es una terapia ni un servicio clínico.",
+        },
+        {
+          question: "¿Qué relación tiene con turesiliencia.com?",
+          answer:
+            "Es la web personal de nuestra fundadora, Deissy Olarte, donde presenta su trayectoria, sus conferencias y su acompañamiento personal. Comparte nombre y origen con la asociación, pero son espacios distintos: esta web presenta la actividad de la asociación.",
+        },
+        {
+          question: "¿Cómo puede colaborar una organización?",
+          answer:
+            "Escríbenos a turesiliencia.com@gmail.com y cuéntanos quiénes sois y qué os interesa: formación para vuestros equipos, un proyecto de cooperación, una alianza o una publicación. Trabajamos con universidades, empresas, administraciones y entidades sociales.",
+        },
+        {
+          question: "¿Ofrecéis formación para equipos y profesionales?",
+          answer:
+            "Sí. Desde nuestra área Academia preparamos formación y programas para profesionales, entidades y empresas: derechos humanos, cuidados, diversidad, liderazgo e inteligencia artificial ética. Una organización puede encargarla para sus equipos o sus comunidades.",
+        },
+        {
+          question: "¿Trabajáis con Latinoamérica?",
+          answer:
+            "Tenemos vocación internacional. Nuestra área de Cooperación es un espacio para idear y poner en marcha proyectos entre España y Latinoamérica, junto a universidades, administraciones y entidades sociales. Si tu entidad está en Latinoamérica, escríbenos.",
+        },
+        {
+          question: "¿Ofrecéis acompañamiento personal?",
+          answer:
+            "La asociación no ofrece sesiones individuales. Nuestra fundadora, Deissy Olarte, ofrece acompañamiento personal en línea en su web, turesiliencia.com.",
+        },
+      ],
     },
     contact: {
       label: "Contacto",
@@ -308,7 +371,7 @@ export const home: Record<Locale, HomeContent> = {
   },
   en: {
     meta: {
-      title: "TuResiliencia Association · Human Reconstruction",
+      title: "TuResiliencia Association · Human Reconstruction and social innovation",
       description:
         "A non-profit association devoted to Human Reconstruction: training, research, publications and cooperation. Founded by Deissy Olarte.",
     },
@@ -343,6 +406,8 @@ export const home: Record<Locale, HomeContent> = {
         "Our approach to Human Reconstruction starts from a question: what does a person or a community need to rebuild their identity, their bonds, their participation and their purpose after a profound change?",
         "Each of our fields of action takes up a different side of that question, with one aim: to put knowledge and collaboration in the service of dignity and human development.",
       ],
+      founderSite:
+        "The association grew out of the work of its founder, Deissy Olarte, and shares its name and origins with her personal site, but the two are separate: here we present the association’s work; her own career and practice are at",
       pillars: [
         {
           name: "Knowledge",
@@ -478,6 +543,9 @@ export const home: Record<Locale, HomeContent> = {
     },
     book: {
       label: "New book",
+      title: "From knowledge to action",
+      intro:
+        "Human Reconstruction is at the heart of our work. Sobrevivir no es reconstruirse, by our founder, is one expression of it and a starting point for conversation, training and knowledge transfer; our other fields of action carry it into human rights, legacy between generations, rural development, innovation and cooperation.",
       by: "by",
       gallery: {
         label: "Book images",
@@ -499,6 +567,48 @@ export const home: Record<Locale, HomeContent> = {
       note: "Published in Spanish. The title means “Surviving is not rebuilding yourself”.",
       buy: "Buy on Amazon",
       otherStore: { question: "In the US?", link: "Buy it on Amazon.com" },
+    },
+    faq: {
+      id: "questions",
+      label: "Questions",
+      title: "Before you write to us",
+      items: [
+        {
+          question: "What is the TuResiliencia Association?",
+          answer:
+            "A non-profit association based in Spain, working nationwide with an international outlook, founded by Deissy Olarte. We promote Human Reconstruction through training, research, publications and cooperation with universities, companies, public bodies and social organisations.",
+        },
+        {
+          question: "What is Human Reconstruction?",
+          answer:
+            "It is the idea that holds our work together. After a migration, a loss, a break-up or a profound change at work or in a community, getting back to where things were is not always enough: sometimes what has happened has to be understood, identity redefined, bonds rebuilt, and a new horizon of participation and purpose opened. It is not therapy or a clinical service.",
+        },
+        {
+          question: "How is it related to turesiliencia.com?",
+          answer:
+            "That is the personal site of our founder, Deissy Olarte, in Spanish, where she presents her career, her talks and her personal support. It shares its name and origins with the association, but the two are separate: this site presents the association’s work.",
+        },
+        {
+          question: "How can an organisation work with you?",
+          answer:
+            "Write to us at turesiliencia.com@gmail.com and tell us who you are and what interests you: training for your teams, a cooperation project, a partnership or a publication. We work with universities, companies, public bodies and social organisations.",
+        },
+        {
+          question: "Do you offer training for teams and professionals?",
+          answer:
+            "Yes. Through our Academy area we prepare training and programmes for professionals, organisations and companies: human rights, care, diversity, leadership and ethical artificial intelligence. An organisation can commission it for its teams or its communities.",
+        },
+        {
+          question: "Do you work with Latin America?",
+          answer:
+            "We have an international outlook. Our Cooperation area is a space to design and launch projects between Spain and Latin America, together with universities, public administrations and social organisations. If your organisation is in Latin America, write to us.",
+        },
+        {
+          question: "Do you offer personal support?",
+          answer:
+            "The association does not offer individual sessions. Our founder, Deissy Olarte, offers personal support online, in Spanish, on her own site, turesiliencia.com.",
+        },
+      ],
     },
     contact: {
       label: "Contact",

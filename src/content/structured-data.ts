@@ -3,7 +3,7 @@ import { home } from "./home";
 import { site, type Locale } from "./site";
 
 // Structured data (schema.org, as JSON-LD) for the home page: the site, the
-// association and the founder's book. The founder and the book carry the ids
+// association, the founder's book and the page's questions. The founder and the book carry the ids
 // her own site gives them (turesiliencia.com), so search engines can tell
 // they are the same person and book on both sites.
 const at = (path: string) => new URL(path, site.url).href;
@@ -43,6 +43,19 @@ export function homeStructuredData(locale: Locale) {
         inLanguage: "es",
         author: { "@type": "Person", "@id": founderId, name: book.author },
         ...(book.amazonUrl[locale] ? { sameAs: [book.amazonUrl[locale]] } : {}),
+      },
+      {
+        // The questions answered on the page, in its language.
+        "@type": "FAQPage",
+        "@id": at(`${site.paths[locale]}#${t.faq.id}`),
+        url: at(site.paths[locale]),
+        inLanguage: locale,
+        isPartOf: { "@id": at("/#website") },
+        mainEntity: t.faq.items.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
       },
     ],
   };

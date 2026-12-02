@@ -306,6 +306,24 @@
 
 /* The text, then the three pillars side by side, each under a gold rule,
    like the columns of the hero (the .com sets hers as soft cards). */
+/* How the association and her site relate: a quieter line under the text. */
+.founderSite {
+  font-size: 0.9375rem;
+}
+
+.founderSite a,
+.questions a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.founderSite a:hover,
+.questions a:hover {
+  color: var(--accent-hover);
+}
+
 .pillars {
   display: grid;
   gap: 1.75rem clamp(1.5rem, 3vw, 2.75rem);
@@ -590,11 +608,16 @@
   padding-inline: 1.6rem;
 }
 
-/* The book */
+/* The book: a heading that sets it among the association's work, then the
+   covers beside its own text. */
 
 .book {
   padding: clamp(4rem, 10vh, 6.5rem) var(--gutter);
   border-top: 1px solid var(--rule);
+}
+
+.book .sectionHead {
+  margin-bottom: clamp(3rem, 7vh, 4.5rem);
 }
 
 .bookInner {
@@ -619,7 +642,7 @@
 }
 
 .bookTitle {
-  margin-top: 1.25rem;
+  margin-top: 0;
 }
 
 .bookTitle cite {
@@ -698,6 +721,96 @@
 
 .otherStore a:hover {
   color: var(--accent-hover);
+}
+
+/* Questions: a ruled list of native disclosures, like the clauses of a
+   report; each question opens on its own, and closed answers stay findable
+   with the browser's find-in-page. */
+
+.faq {
+  padding: clamp(4rem, 10vh, 6.5rem) var(--gutter);
+  border-top: 1px solid var(--rule);
+}
+
+.questions {
+  max-width: 52rem;
+  margin: clamp(2.5rem, 6vh, 3.75rem) auto 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.questions details {
+  border-bottom: 1px solid var(--rule);
+}
+
+.questions summary {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.35rem 0;
+  list-style: none;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A gold chevron right before the question, pointing down when open. */
+.questions summary::before {
+  content: "";
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  background-color: var(--detail);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 5l6 6 6-6' fill='none' stroke='black' stroke-width='2.2'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.questions details[open] > summary::before {
+  rotate: 0deg;
+}
+
+.questions summary:hover {
+  color: var(--accent);
+}
+
+.questions summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.questions details p {
+  max-width: 62ch;
+  padding: 0 0 1.5rem calc(0.7em + 1rem);
+  line-height: 1.75;
+  text-wrap: pretty;
+  color: var(--ink-soft);
+}
+
+/* Opening and closing slide where the browser can size to auto; elsewhere
+   they are instant. */
+.questions details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.questions details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .questions summary::before {
+    transition: rotate 0.2s;
+  }
+
+  .questions details::details-content {
+    transition: block-size 0.3s ease-in-out, content-visibility 0.3s allow-discrete;
+  }
 }
 
 /* Contact */

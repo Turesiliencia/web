@@ -23,6 +23,30 @@ function withTitle(text: string) {
   );
 }
 
+// Links each mention of the contact address and of the founder's site. The
+// address goes first in the pattern: it contains the site's host.
+function withLinks(text: string) {
+  const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`(${escape(site.email)}|${escape(site.founder.host)})`);
+  return text.split(pattern).map((part, index) => {
+    if (part === site.email) {
+      return (
+        <a key={index} href={`mailto:${site.email}`}>
+          {part}
+        </a>
+      );
+    }
+    if (part === site.founder.host) {
+      return (
+        <a key={index} href={site.founder.url} hrefLang="es">
+          {part}
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
 function mailto(subject: string) {
   return `mailto:${site.email}?subject=${encodeURIComponent(`${subject} · ${site.name}`)}`;
 }
@@ -102,6 +126,13 @@ export function HomePage({ locale }: { locale: Locale }) {
                   {paragraph}
                 </p>
               ))}
+              <p className={`${styles.body} ${styles.founderSite}`}>
+                {t.about.founderSite}{" "}
+                <a href={site.founder.url} hrefLang="es">
+                  {site.founder.host}
+                </a>
+                .
+              </p>
             </div>
             <dl className={styles.pillars}>
               {t.about.pillars.map((pillar) => (
@@ -221,14 +252,18 @@ export function HomePage({ locale }: { locale: Locale }) {
         <section
           id={sections.book.id}
           className={styles.book}
-          aria-labelledby="book"
+          aria-labelledby="book-title"
         >
+          <div className={styles.sectionHead}>
+            <p className={`${styles.label} ${styles.numbered}`}>{t.book.label}</p>
+            <h2 id="book-title" className={styles.title}>
+              {t.book.title}
+            </h2>
+            <p className={styles.body}>{withTitle(t.book.intro)}</p>
+          </div>
           <div className={styles.bookInner}>
             <BookGallery labels={t.book.gallery} />
             <div className={styles.bookText}>
-              <h2 id="book" className={`${styles.label} ${styles.numbered}`}>
-                {t.book.label}
-              </h2>
               <p className={styles.bookTitle}>
                 <cite lang="es">{book.title}</cite>
                 <span>
@@ -265,6 +300,24 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </p>
               )}
             </div>
+          </div>
+        </section>
+
+        <section id={t.faq.id} className={styles.faq} aria-labelledby="faq-title">
+          <div className={styles.sectionHead}>
+            <p className={`${styles.label} ${styles.numbered}`}>{t.faq.label}</p>
+            <h2 id="faq-title" className={styles.title}>
+              {t.faq.title}
+            </h2>
+          </div>
+          {/* Not exclusive: a reader can keep several answers open. */}
+          <div className={styles.questions}>
+            {t.faq.items.map((item) => (
+              <details key={item.question}>
+                <summary>{item.question}</summary>
+                <p>{withLinks(item.answer)}</p>
+              </details>
+            ))}
           </div>
         </section>
 
